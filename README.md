@@ -2,6 +2,9 @@
 
 Portofolio web interaktif milik **M. Wahyu Dian Nesa** yang menampilkan studi kasus analisis data, proyek Python/AI, serta mini-toolkit OSINT yang berjalan 100% *client-side* di browser.
 
+## Live Demo
+- **Website:** https://mobilewahyu85-dev.github.io/Dianlab-web/
+
 ## Fitur Utama
 - **Mystery Profile Reveal:** Foto profil mode anonim yang terbuka saat disentuh (*tap to decrypt*).
 - **Interactive Dossier Cards:** Ringkasan bio, pengalaman BPS, proyek, dan kontak yang mengembang saat diklik/disentuh.
@@ -15,6 +18,3 @@ Portofolio web interaktif milik **M. Wahyu Dian Nesa** yang menampilkan studi ka
 ## Teknologi
 - HTML5, CSS3, Vanilla JavaScript (Custom Obsidian & Terracotta UI)
 - 100% *client-side* — tidak menyimpan atau mengirim data input pengguna ke server.
-
-## Live Demo
-Aktifkan lewat **GitHub Pages** di repository `mobilewahyu85-dev/Dianlab-web`.
