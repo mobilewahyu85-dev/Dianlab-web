@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DianLab — Data, AI & Security Toolkit</title>
+    <meta name="description" content="Portofolio analisis data, AI, dan mini-toolkit OSINT client-side oleh M. Wahyu Dian Nesa.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="#top" class="brand">Dian<span>Lab</span></a>
+            <nav class="nav-links">
+                <a href="#tentang">Tentang</a>
+                <a href="#studi-kasus">Proyek</a>
+                <a href="#toolkit">Toolkit</a>
+                <a href="#profil">Profil</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+            <span class="nav-status"><span class="dot"></span>OPEN</span>
+        </div>
+    </header>
+
+    <main id="top" class="container">
+        <!-- HERO -->
+        <section class="hero reveal">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="eyebrow">DATA · AI · SECURITY TOOLKIT</div>
+                    <h1>M. Wahyu <span class="scramble" data-text="Dian">Dian</span> Nesa</h1>
+                    <p class="hero-sub">
+                        Mengubah data mentah menjadi keputusan yang jelas, sekaligus membangun alat bantu <strong>Python</strong>, <strong>AI terapan</strong>, dan <strong>OSINT edukatif</strong> yang rapi, ringan, dan aman.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#studi-kasus" class="btn btn-primary ripple">Lihat Studi Kasus</a>
+                        <a href="#toolkit" class="btn btn-ghost ripple">Coba Mini-Toolkit</a>
+                    </div>
+                    <div class="hero-mini-stats">
+                        <div class="mini-stat"><strong class="count-up" data-target="485" data-suffix="">0</strong><span>Baris Data Valid</span></div>
+                        <div class="mini-stat"><strong class="count-up" data-target="4" data-suffix=" Tools">0</strong><span>Toolkit Lokal</span></div>
+                        <div class="mini-stat"><strong class="count-up" data-target="6" data-suffix="">0</strong><span>Sertifikasi</span></div>
+                    </div>
+                </div>
+
+                <!-- FOTO PROFIL MISTERI -> DECRYPT -->
+                <div class="hero-photo-wrap mystery-card locked tilt-card" id="identityCard" data-tilt="8" role="button" tabindex="0" aria-label="Sentuh untuk membuka foto profil">
+                    <div class="spotlight"></div>
+                    <img src="assets/foto.jpg" alt="Foto M. Wahyu Dian Nesa" class="hero-photo">
+                    <div class="mystery-overlay">
+                        <div class="scan-beam"></div>
+                        <div class="mystery-avatar">
+                            <svg viewBox="0 0 80 80" aria-hidden="true">
+                                <circle cx="40" cy="30" r="14"/>
+                                <path d="M16 70c2-16 14-24 24-24s22 8 24 24"/>
+                            </svg>
+                        </div>
+                        <div class="mystery-label" id="mysteryLabel">CLASSIFIED // ANON</div>
+                        <div class="mystery-hint">TAP TO DECRYPT</div>
+                    </div>
+                    <div class="photo-badge">
+                        <span class="dot"></span> <span id="photoBadgeText">IDENTITY LOCKED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. TENTANG & DOSSIER -->
+        <section id="tentang" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>Tentang &amp; Pendekatan Kerja</h2>
+            </div>
+            <p class="section-desc">
+                Memadukan latar belakang <strong>Akuntansi</strong>, pengalaman administrasi database di <strong>BPS</strong>, serta eksplorasi <strong>Python, Data Science, AI, dan keamanan siber</strong>. Sentuh kartu di bawah untuk membuka detailnya.
+            </p>
+
+            <div class="grid-3" style="margin-bottom: 14px;">
+                <article class="card tilt-card pillar-card">
+                    <div class="spotlight"></div>
+                    <span class="pillar-icon">01 //</span>
+                    <h3>Data Terstruktur</h3>
+                    <p>Audit data ganda, validasi anomali tanggal, sampai penyusunan dashboard KPI yang langsung bisa dipakai.</p>
+                </article>
+                <article class="card tilt-card pillar-card">
+                    <div class="spotlight"></div>
+                    <span class="pillar-icon">02 //</span>
+                    <h3>AI &amp; Otomatisasi</h3>
+                    <p>Memanfaatkan Python dan LLM API untuk merangkum log, mempercepat analisis, serta membangun alur kerja CLI.</p>
+                </article>
+                <article class="card tilt-card pillar-card">
+                    <div class="spotlight"></div>
+                    <span class="pillar-icon">03 //</span>
+                    <h3>Security Mindset</h3>
+                    <p>Merancang utilitas publik agar berjalan 100% di browser tanpa menyimpan atau membocorkan data pengguna.</p>
+                </article>
+            </div>
+
+            <div class="dossier-grid">
+                <div class="card dossier-card tilt-card" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">BIO // SUMMARY</span>
+                            <h3>M. Wahyu Dian Nesa</h3>
+                            <p class="dossier-teaser">Lampung · Fokus Data, AI &amp; Security</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Fokus Utama:</strong> Pembersihan data, visualisasi KPI, Python &amp; AI terapan</li>
+                            <li><strong>Pendidikan:</strong> Akuntansi (SMKN 01 Kotabumi, 2022–2025)</li>
+                            <li><strong>Workflow:</strong> Linux/Termux, Python &amp; GitHub</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card dossier-card tilt-card" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">EXPERIENCE // PKL</span>
+                            <h3>Administrator Database — BPS</h3>
+                            <p class="dossier-teaser">Agu 2024 – Des 2024 · Data Terstruktur</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Peran:</strong> Mendukung pengelolaan &amp; administrasi database di Badan Pusat Statistik</li>
+                            <li><strong>Skill Terlatih:</strong> Pengumpulan data rapi, validasi input &amp; analisis terstruktur</li>
+                            <li><strong>Prinsip Kerja:</strong> Teliti pada angka dan dokumentasi yang mudah diaudit</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card dossier-card tilt-card" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">CREDENTIALS // 2026</span>
+                            <h3>Sertifikasi &amp; Bahasa</h3>
+                            <p class="dossier-teaser">Azure, Fabric, ASEAN Foundation &amp; BNSP</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Azure GenAI:</strong> Dicoding Indonesia (ID: 53XEMYMNOPRN)</li>
+                            <li><strong>Microsoft Fabric:</strong> Applied Data Science (ID: 53XEMYE49PRN)</li>
+                            <li><strong>Bahasa:</strong> Indonesia (native) · Inggris B1 (percakapan)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. STUDI KASUS & PROYEK -->
+        <section id="studi-kasus" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>Studi Kasus &amp; Proyek</h2>
+            </div>
+
+            <!-- CASE STUDY 1: KONSTRUKSI -->
+            <article class="card project-featured tilt-card" data-tilt="3">
+                <div class="spotlight"></div>
+                <div class="project-top">
+                    <span class="badge">CASE STUDY · DATA ANALYTICS</span>
+                    <span class="stack-text">Google Sheets · Pivot Table · Looker Studio</span>
+                </div>
+                <h3>Analisis Anggaran Proyek Konstruksi (2023–Feb 2024)</h3>
+                <p>
+                    Audit menyeluruh terhadap 500 baris rekap proyek konstruksi di delapan kota. Setelah pembersihan data (hapus ID ganda, data uji, dan tanggal tidak logis), diperoleh 485 proyek valid dengan temuan utama: <strong>Gedung dan Jembatan menyerap ±70% total anggaran</strong>.
+                </p>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <strong class="count-up" data-target="485" data-suffix="">0</strong>
+                        <span>proyek valid</span>
+                    </div>
+                    <div class="kpi-card">
+                        <strong>Rp1,31 T</strong>
+                        <span>total anggaran</span>
+                    </div>
+                    <div class="kpi-card">
+                        <strong class="count-up" data-target="194" data-suffix=" hari">0</strong>
+                        <span>rata-rata durasi</span>
+                    </div>
+                    <div class="kpi-card">
+                        <strong>Rp177 M</strong>
+                        <span>tanpa data kontraktor</span>
+                    </div>
+                </div>
+
+                <div class="chart-board">
+                    <div class="tabs chart-tabs" role="group" aria-label="Pilih grafik analisis">
+                        <button type="button" class="tab chart-tab ripple active" data-chart="jenis">Jenis Proyek</button>
+                        <button type="button" class="tab chart-tab ripple" data-chart="lokasi">Lokasi</button>
+                        <button type="button" class="tab chart-tab ripple" data-chart="kontraktor">Kontraktor</button>
+                        <button type="button" class="tab chart-tab ripple" data-chart="durasi">Durasi</button>
+                    </div>
+                    <div class="chart-header-row">
+                        <div class="chart-title" id="chartTitle"></div>
+                        <span class="chart-hint">Sentuh batang untuk sorot</span>
+                    </div>
+                    <div class="bars" id="chartBars"></div>
+                    <div class="insight-box" id="chartInsight"></div>
+                </div>
+
+                <div class="accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Langkah Pembersihan Data &amp; Rumus Google Sheets</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <div class="details-grid">
+                            <ul>
+                                <li>500 baris awal menjadi 485 proyek valid</li>
+                                <li>Hapus 1 ID ganda (<code>CN-0192-2023</code>) &amp; 1 data uji (<code>CN-9999-2024</code>)</li>
+                                <li>Keluarkan 13 baris dengan tanggal selesai sebelum mulai</li>
+                                <li>Seragamkan format tanggal &amp; isi kontraktor kosong dengan “Tidak diketahui”</li>
+                            </ul>
+                            <pre>Durasi:     =H2-G2
+Kontraktor: =IF(ISBLANK(H2),"Tidak diketahui",H2)
+Duplikat:   =COUNTIF(A:A,A2)&gt;1
+Valid:      =QUERY(A:I,"select * where I &gt; 0 and A &lt;&gt; 'CN-9999-2024'")
+Total:      =SUMIF(B:B,"Gedung",G:G)</pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROYEK DOSSIER INTERAKTIF -->
+            <div class="grid-2 project-dossier-grid">
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · SECURITY &amp; AI</span>
+                        <span class="stack-text">Python · Flask · Leaflet · AI</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>Nexus OSINT + AI Edge Server</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Dashboard intelijen ringan berbasis Linux/Termux dengan peta interaktif OpenStreetMap &amp; Leaflet, validasi nomor telepon &amp; jejak username, deteksi VPN/Tor, peringatan Telegram otomatis, serta ringkasan audit log berbasis AI.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Arsitektur:</strong> Modular Flask + SQLite</li>
+                            <li><strong>Output:</strong> Export laporan ke format CSV &amp; JSON</li>
+                            <li><strong>Visualisasi:</strong> Lokasi IP real-time di peta interaktif</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/nexus-osint-edge-server" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/nexus-osint-edge-server" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · WEB TOOLKIT</span>
+                        <span class="stack-text">HTML · CSS · Vanilla JS</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>DianLab Client-Side Toolkit</h3>
+                            <p class="dossier-teaser">Tap untuk detail fitur &amp; akses toolkit</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Suite alat bantu OSINT edukatif dan pemeriksaan keamanan dasar yang dirancang <strong>zero-backend</strong>: seluruh pemrosesan berjalan di perangkat pengunjung sehingga cepat, ringan, dan ramah privasi.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Isi:</strong> 4 utilitas aktif langsung di browser</li>
+                            <li><strong>Privasi:</strong> Tanpa pelacak atau penyimpanan data pengguna</li>
+                            <li><strong>Desain:</strong> Custom Obsidian &amp; Terracotta</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="#toolkit" onclick="event.stopPropagation()">Buka Toolkit ↓</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03. ALUR KERJA -->
+        <section class="section reveal">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>Alur Kerja Proyek</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 01</span>
+                    <h3>Kumpulkan &amp; Audit</h3>
+                    <p>Memetakan sumber data, mengenali duplikasi, nilai kosong, dan anomali format sejak awal.</p>
+                </div>
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 02</span>
+                    <h3>Bersihkan &amp; Olah</h3>
+                    <p>Standardisasi tipe data serta membuat rumus atau skrip Python yang mudah diaudit ulang.</p>
+                </div>
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 03</span>
+                    <h3>Visualisasikan</h3>
+                    <p>Menyusun grafik interaktif &amp; indikator utama agar pola penting langsung terlihat.</p>
+                </div>
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 04</span>
+                    <h3>Rekomendasi</h3>
+                    <p>Menerjemahkan angka menjadi langkah nyata yang praktis dan mudah dipresentasikan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. PUBLIC MINI-TOOLKIT -->
+        <section id="toolkit" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Public Mini-Toolkit</h2>
+            </div>
+            <p class="section-desc">Semua perhitungan berjalan lokal di browser kamu — tidak ada data yang disimpan atau dikirim ke server.</p>
+
+            <div class="tabs tool-tabs" role="tablist">
+                <button class="tab tool-tab ripple active" data-tab="phone" type="button">Cek Prefix HP</button>
+                <button class="tab tool-tab ripple" data-tab="dork" type="button">Dork Builder</button>
+                <button class="tab tool-tab ripple" data-tab="password" type="button">Password Check</button>
+                <button class="tab tool-tab ripple" data-tab="defang" type="button">URL Defanger</button>
+            </div>
+
+            <div class="card tool-panel active" id="panel-phone">
+                <h3>Analisis Prefix Nomor HP Indonesia</h3>
+                <p class="tool-sub">Deteksi format lokal/internasional, operator seluler berdasarkan 4 digit awal, dan validasi panjang digit.</p>
+                <div class="form-row">
+                    <input type="text" id="phoneInput" placeholder="Contoh: 081234567890 atau +62857..." inputmode="tel">
+                    <button type="button" class="btn btn-primary ripple" id="btnCheckPhone">Analisis</button>
+                </div>
+                <div id="phoneResult" class="result-box hidden"></div>
+            </div>
+
+            <div class="card tool-panel" id="panel-dork">
+                <h3>Google Dork Builder (Edukasi)</h3>
+                <p class="tool-sub">Susun query pencarian lanjutan untuk audit jejak digital atau riset sumber terbuka secara cepat.</p>
+                <div class="form-grid">
+                    <input type="text" id="dorkTarget" placeholder="Target: domain.com, username, atau nama">
+                    <select id="dorkCategory">
+                        <option value="pdf">Cari Dokumen Publik (PDF / DOC)</option>
+                        <option value="username">Jejak Username di Forum / Sosmed</option>
+                        <option value="sub">Cek Subdomain Terindeks</option>
+                        <option value="config">Pencarian Berkas Sensitif (Audit)</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary ripple" id="btnBuildDork">Buat Query Dork</button>
+                <div id="dorkResult" class="result-box hidden"></div>
+            </div>
+
+            <div class="card tool-panel" id="panel-password">
+                <h3>Password Strength &amp; Entropy Checker</h3>
+                <p class="tool-sub">Uji ketahanan kombinasi karakter password beserta estimasi entropi (bits) langsung di perangkat.</p>
+                <div class="pw-wrap">
+                    <input type="password" id="pwInput" placeholder="Ketik password untuk diuji secara lokal...">
+                    <button type="button" class="pw-toggle" id="pwToggle">SHOW</button>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="pwMeter"></div></div>
+                <div id="pwStats" class="pw-stats">Masukkan password untuk melihat estimasi entropi dan kekuatan.</div>
+            </div>
+
+            <div class="card tool-panel" id="panel-defang">
+                <h3>URL &amp; IP Defanger (Keamanan Laporan)</h3>
+                <p class="tool-sub">Ubah link atau IP mencurigakan menjadi teks aman (<code>hxxp://</code> dan <code>[.]</code>) agar tidak tidak sengaja terklik.</p>
+                <div class="form-row">
+                    <input type="text" id="defangInput" placeholder="Contoh: https://contoh-situs.com atau 192.168.1.1">
+                    <button type="button" class="btn btn-primary ripple" id="btnDefang">Defang</button>
+                </div>
+                <div id="defangResult" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- 05. PROFIL, SKILL & SERTIFIKASI -->
+        <section id="profil" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Keterampilan &amp; Sertifikasi</h2>
+            </div>
+
+            <div class="card tilt-card" style="margin-bottom: 16px;">
+                <div class="spotlight"></div>
+                <h3>Keterampilan Teknis &amp; Bahasa</h3>
+                <div class="tag-list interactive-tags">
+                    <span>Analisis Data</span>
+                    <span>Manajemen Database</span>
+                    <span>Google Sheets</span>
+                    <span>MS Excel</span>
+                    <span>Looker Studio</span>
+                    <span>Generative AI</span>
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLite</span>
+                    <span>HTML/CSS/JS</span>
+                    <span>Linux / Termux</span>
+                    <span>Git &amp; GitHub</span>
+                </div>
+                <p class="lang-note">Bahasa: <strong>Indonesia</strong> (penutur asli) · <strong>Inggris B1</strong> (percakapan)</p>
+            </div>
+
+            <div class="tabs cert-tabs" role="tablist">
+                <button type="button" class="tab cert-tab ripple active" data-filter="all">Semua (6)</button>
+                <button type="button" class="tab cert-tab ripple" data-filter="ai">Data &amp; AI</button>
+                <button type="button" class="tab cert-tab ripple" data-filter="general">Digital &amp; Kompetensi</button>
+            </div>
+
+            <div class="cert-grid" id="certGrid">
+                <div class="card tilt-card cert-card" data-cat="ai">
+                    <div class="spotlight"></div>
+                    <strong>Building Generative AI Applications with Microsoft Azure</strong>
+                    <span>Dicoding Indonesia · Sep 2026–Sep 2029</span>
+                    <button type="button" class="copy-chip ripple" data-copy="53XEMYMNOPRN">ID: 53XEMYMNOPRN ⧉</button>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="ai">
+                    <div class="spotlight"></div>
+                    <strong>Applied Data Science with Microsoft Fabric</strong>
+                    <span>Dicoding Indonesia · Sep 2026–Sep 2029</span>
+                    <button type="button" class="copy-chip ripple" data-copy="53XEMYE49PRN">ID: 53XEMYE49PRN ⧉</button>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="ai">
+                    <div class="spotlight"></div>
+                    <strong>AI Career Readiness Training</strong>
+                    <span>ASEAN Foundation (dukungan LinkedIn) · Sep 2026</span>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="general">
+                    <div class="spotlight"></div>
+                    <strong>Responsible Digital Citizens</strong>
+                    <span>ASEAN Foundation (dukungan Google.org) · Sep 2026</span>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="general">
+                    <div class="spotlight"></div>
+                    <strong>Sertifikat Kompetensi</strong>
+                    <span>BNSP</span>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="general">
+                    <div class="spotlight"></div>
+                    <strong>Dokter Speaking Certificate</strong>
+                    <span>Bahasa Inggris B1 (menengah), percakapan</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. FAQ -->
+        <section id="faq" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">06</span>
+                <h2>Pertanyaan Umum (FAQ)</h2>
+            </div>
+            <div class="faq-list">
+                <div class="card accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Apakah mini-toolkit di DianLab menyimpan data yang saya ketik?</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <p>Tidak. Semua alat (Cek Prefix HP, Dork Builder, Password Check, dan URL Defanger) berjalan 100% di sisi browser menggunakan JavaScript lokal tanpa mengirim input ke server.</p>
+                    </div>
+                </div>
+                <div class="card accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Terbuka untuk kesempatan kerja atau kolaborasi apa saja?</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <p>Terbuka untuk posisi magang, entry-level, maupun proyek kolaborasi di bidang analisis data, administrasi database, AI terapan, serta pengembangan web ringan.</p>
+                    </div>
+                </div>
+                <div class="card accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Mengapa nomor HP pribadi tidak dicantumkan di website ini?</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <p>Untuk menjaga privasi dan menghindari spam otomatis di halaman publik. Jalur komunikasi resmi tersedia melalui Email, LinkedIn, dan GitHub di bagian kontak.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07. KONTAK DOSSIER -->
+        <section id="kontak" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">07</span>
+                <h2>Jalur Kontak &amp; Jaringan</h2>
+            </div>
+            <p class="section-desc">Sentuh tiap kartu untuk membuka detail lengkap Email, LinkedIn, dan GitHub.</p>
+
+            <div class="dossier-grid contact-dossier-grid">
+                <div class="card dossier-card tilt-card contact-item" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">CHANNEL // EMAIL</span>
+                            <h3>Email Langsung</h3>
+                            <p class="dossier-teaser">Tap untuk membuka alamat email</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Alamat:</strong> <code class="contact-code">mobilewahyu85@gmail.com</code></li>
+                            <li><strong>Tujuan:</strong> Magang, kerja, dan kolaborasi proyek</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="mailto:mobilewahyu85@gmail.com" onclick="event.stopPropagation()">Kirim Email ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="mobilewahyu85@gmail.com" onclick="event.stopPropagation()">Salin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dossier-card tilt-card contact-item" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">NETWORK // LINKEDIN</span>
+                            <h3>Profil LinkedIn</h3>
+                            <p class="dossier-teaser">Tap untuk membuka tautan profil</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Handle:</strong> <code class="contact-code">/in/m-wahyu-dian-nesa-0145bb376</code></li>
+                            <li><strong>Isi:</strong> Pengalaman BPS, sertifikasi &amp; pembaruan karier</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://www.linkedin.com/in/m-wahyu-dian-nesa-0145bb376" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buka LinkedIn ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://www.linkedin.com/in/m-wahyu-dian-nesa-0145bb376" onclick="event.stopPropagation()">Salin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dossier-card tilt-card contact-item" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">REPO // GITHUB</span>
+                            <h3>GitHub Developer</h3>
+                            <p class="dossier-teaser">Tap untuk membuka repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Username:</strong> <code class="contact-code">@mobilewahyu85-dev</code></li>
+                            <li><strong>Highlight:</strong> Nexus OSINT + AI Edge Server &amp; DianLab</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buka GitHub ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev" onclick="event.stopPropagation()">Salin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div>© 2026 <strong>DianLab</strong> — M. Wahyu Dian Nesa</div>
+            <div class="footer-right">
+                <span class="hint-text">Tap area kosong untuk efek pulse</span>
+                <a href="#top" class="back-top">Ke Atas ↑</a>
+            </div>
+        </footer>
+    </main>
+
+    <button id="fabTop" class="fab-top ripple" aria-label="Kembali ke atas">↑</button>
+    <script src="app.js"></script>
+</body>
+</html>
