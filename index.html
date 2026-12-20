@@ -295,6 +295,96 @@ Total:      =SUMIF(B:B,"Gedung",G:G)</pre>
                         </div>
                     </div>
                 </article>
+            
+                <!-- PROJECT: PHISHLENS -->
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · SECURITY &amp; AI</span>
+                        <span class="stack-text">Python · Telegram · Docker</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>PhishLens — Phishing Detection Bot</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Bot Telegram berbasis Python untuk mendeteksi indikasi phishing pada pesan teks dan tautan mencurigakan menggunakan aturan heuristik serta penjelasan AI melalui OpenRouter.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Arsitektur:</strong> Heuristics + OpenRouter LLM + Health-Check Server (port 10000)</li>
+                            <li><strong>Deployment:</strong> Terkontainerisasi Docker &amp; live di Back4App Containers</li>
+                            <li><strong>Keamanan:</strong> Environment variables &amp; proteksi pre-commit hook EnvGuard</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/PhishLens_bytele" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/PhishLens_bytele" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT: ENVGUARD -->
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · DEVSECOPS CLI</span>
+                        <span class="stack-text">Python · Zero-Dep · GitHub Actions</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>EnvGuard — Secret &amp; .env Auditor</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Tool CLI Python ringan tanpa dependency eksternal untuk mendeteksi kebocoran API key/token, memvalidasi <code>.gitignore</code> dan sinkronisasi <code>.env.example</code>, serta memblokir commit berisiko.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Deteksi:</strong> Pola token (Telegram, OpenRouter, OpenAI, GitHub, AWS) dengan output tersamarkan</li>
+                            <li><strong>Otomasi Lokal:</strong> Installer Git pre-commit hook (<code>install_hook.sh</code>)</li>
+                            <li><strong>CI/CD:</strong> Integrasi pemindaian otomatis lewat GitHub Actions</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/envguard" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/envguard" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT: HEADERLENS -->
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · WEB SECURITY</span>
+                        <span class="stack-text">Python · CLI · Zero-Dep</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>HeaderLens — HTTP Header Checker</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Utilitas CLI Python <em>zero-dependency</em> untuk mengaudit kelengkapan 6 HTTP security headers utama pada situs web dan menampilkan skor keamanan dalam bentuk persentase.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Cakupan:</strong> HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer &amp; Permissions Policy</li>
+                            <li><strong>Output:</strong> Status <code>[OK]</code> / <code>[MISSING]</code> lengkap dengan rekomendasi fungsi tiap header</li>
+                            <li><strong>Keamanan Repo:</strong> Dilindungi Git pre-commit hook dari EnvGuard</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/headerlens" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/headerlens" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
