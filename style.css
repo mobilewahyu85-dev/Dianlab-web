@@ -266,3 +266,10 @@ input:focus, select:focus { border-color: var(--accent); }
     .hero-photo-wrap { order: -1; width: min(215px, 68%); justify-self: start; }
     .nav-status, .hint-text { display: none; }
 }
+
+/* Balance odd last card in 2-column project grid */
+@media (min-width: 769px) {
+  .project-dossier-grid > .project-dossier:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
