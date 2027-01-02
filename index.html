@@ -1,358 +1,791 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M. Wahyu Dian Nesa — DianLab | Data, AI &amp; Security</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #07090f; --bg-elev: rgba(14, 19, 31, 0.78); --bg-card: rgba(17, 24, 39, 0.72);
-      --border: rgba(148, 163, 184, 0.14); --border-strong: rgba(16, 185, 129, 0.45);
-      --text: #f1f5f9; --muted: #94a3b8; --emerald: #10b981; --cobalt: #3b82f6;
-      --glow-1: rgba(37, 99, 235, 0.18); --glow-2: rgba(16, 185, 129, 0.15);
-      --watermark: rgba(255, 255, 255, 0.045); --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    html[data-theme="light"] {
-      --bg: #f8fafc; --bg-elev: rgba(255, 255, 255, 0.85); --bg-card: rgba(255, 255, 255, 0.92);
-      --border: rgba(15, 23, 42, 0.1); --border-strong: rgba(37, 99, 235, 0.45);
-      --text: #0f172a; --muted: #475569; --emerald: #059669; --cobalt: #2563eb;
-      --glow-1: rgba(37, 99, 235, 0.12); --glow-2: rgba(16, 185, 129, 0.1);
-      --watermark: rgba(15, 23, 42, 0.045); --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; transition: background 0.35s ease, color 0.35s ease; }
-    .bg-layer { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(600px circle at var(--mx, 20%) var(--my, 20%), var(--glow-1), transparent 55%), radial-gradient(520px circle at 85% 75%, var(--glow-2), transparent 60%); }
-    .bg-grid { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%); opacity: 0.35; }
-    h1, h2, h3, .brand { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.02em; }
-    .mono { font-family: "JetBrains Mono", monospace; }
-    .nav-wrap { position: sticky; top: 14px; z-index: 100; padding: 0 18px; }
-    .navbar { max-width: 1120px; margin: 0 auto; background: var(--bg-elev); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
-    .brand { font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--cobalt), var(--emerald)); box-shadow: 0 0 14px var(--emerald); }
-    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 7px 12px; border-radius: 999px; transition: all 0.25s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(59, 130, 246, 0.14); }
-    .theme-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; }
-    .theme-btn:hover { border-color: var(--emerald); }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 84px 0; }
-    .section-head { margin-bottom: 34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; display: block; }
-    .section-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
-    .hero { min-height: calc(100vh - 80px); display: flex; align-items: center; position: relative; padding: 64px 0 40px; overflow: hidden; }
-    .hero-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -56%); font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(4.5rem, 16vw, 13.5rem); letter-spacing: 0.08em; color: var(--watermark); white-space: nowrap; user-select: none; pointer-events: none; z-index: 0; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 40px; align-items: center; width: 100%; }
-    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; color: var(--emerald); background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.28); margin-bottom: 18px; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); } 50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } }
-    .hero h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); line-height: 1.08; margin-bottom: 18px; }
-    .grad-text { background: linear-gradient(120deg, var(--cobalt), var(--emerald)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-desc { color: var(--muted); font-size: 1.02rem; max-width: 540px; margin-bottom: 28px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-size: 0.92rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, border-color 0.25s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, var(--cobalt), var(--emerald)); color: #fff; box-shadow: 0 10px 26px rgba(16, 185, 129, 0.25); }
-    .btn-ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--cobalt); }
-    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; padding: 5px 11px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); color: var(--muted); }
-    .hero-visual { display: flex; flex-direction: column; align-items: center; }
-    .avatar-frame { width: min(320px, 82vw); aspect-ratio: 4/5; border-radius: 26px; background: linear-gradient(160deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.12)); border: 1px solid var(--border); backdrop-filter: blur(10px); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; box-shadow: var(--shadow); }
-    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .avatar-placeholder { text-align: center; padding: 36px 24px; margin: auto; }
-    .avatar-monogram { font-family: "Space Grotesk", sans-serif; font-size: 4.5rem; font-weight: 700; background: linear-gradient(135deg, var(--cobalt), var(--emerald)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 12px; }
-    .role-badge { margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
-    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; transition: border-color 0.25s ease, transform 0.25s ease; }
-    .stat-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
-    .stat-num { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.1; }
-    .stat-label { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
-    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--emerald); border-radius: 16px; padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease; }
-    .exp-card.blue { border-left-color: var(--cobalt); }
-    .exp-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-    .exp-meta { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--emerald); margin-bottom: 6px; }
-    .exp-card.blue .exp-meta { color: var(--cobalt); }
-    .exp-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
-    .exp-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
-    .exp-card ul { padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
-    .exp-card li { margin-bottom: 6px; }
-    .accordion-wrap { display: flex; gap: 14px; min-height: 410px; }
-    .proj-panel { flex: 0.55; min-width: 68px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 22px 18px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease; }
-    .proj-panel:hover { border-color: rgba(59, 130, 246, 0.45); }
-    .proj-panel.active { flex: 4; border-color: var(--border-strong); background: linear-gradient(155deg, rgba(16, 185, 129, 0.08), var(--bg-card) 45%, rgba(37, 99, 235, 0.08)); cursor: default; padding: 28px; }
-    .proj-collapsed-label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--muted); white-space: nowrap; margin: auto; }
-    .proj-panel.active .proj-collapsed-label { display: none; }
-    .proj-content { display: none; flex-direction: column; justify-content: space-between; height: 100%; animation: fadeUp 0.4s ease; }
-    .proj-panel.active .proj-content { display: flex; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .proj-tag { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.08em; }
-    .proj-content h3 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); margin: 8px 0 10px; }
-    .proj-content p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; max-width: 580px; }
-    .proj-highlights { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-bottom: 20px; font-size: 0.85rem; }
-    .proj-highlights li::before { content: "▹ "; color: var(--emerald); font-weight: 700; }
-    .proj-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
-    .btn-sm { padding: 9px 15px; font-size: 0.83rem; border-radius: 10px; }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .filter-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; cursor: pointer; }
-    .filter-btn.active, .filter-btn:hover { background: linear-gradient(135deg, var(--cobalt), var(--emerald)); color: #fff; border-color: transparent; }
-    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .cert-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: transform 0.25s ease, border-color 0.25s ease; }
-    .cert-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-    .cert-issuer { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--cobalt); }
-    .cert-card h3 { font-size: 0.98rem; line-height: 1.35; }
-    .cert-meta { font-size: 0.78rem; color: var(--muted); }
-    .cert-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .copy-chip { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: rgba(59, 130, 246, 0.08); color: var(--text); text-decoration: none; cursor: pointer; }
-    .copy-chip:hover { border-color: var(--emerald); color: var(--emerald); }
-    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; }
-    .contact-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; }
-    .contact-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); color: var(--text); text-decoration: none; margin-top: 12px; font-size: 0.9rem; transition: border-color 0.2s ease, transform 0.2s ease; }
-    .contact-link:hover { border-color: var(--emerald); transform: translateX(4px); }
-    .form-field { margin-bottom: 14px; }
-    .form-field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
-    .form-field input, .form-field textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none; }
-    .form-field input:focus, .form-field textarea:focus { border-color: var(--emerald); }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--emerald); color: #052e16; font-weight: 600; font-size: 0.84rem; padding: 10px 18px; border-radius: 999px; z-index: 999; transition: transform 0.3s ease; box-shadow: var(--shadow); }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.84rem; }
-    @media (max-width: 900px) { .hero-grid, .exp-grid, .contact-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: repeat(2, 1fr); } .cert-grid { grid-template-columns: 1fr 1fr; } .accordion-wrap { flex-direction: column; min-height: auto; } .proj-panel { flex: none; min-width: auto; } .proj-collapsed-label { writing-mode: horizontal-tb; transform: none; margin: 0; } .proj-highlights { grid-template-columns: 1fr; } .nav-links { display: none; } }
-    @media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr; } section { padding: 64px 0; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DianLab — Data, AI & Security Toolkit</title>
+    <meta name="description" content="Portofolio analisis data, AI, dan mini-toolkit OSINT client-side oleh M. Wahyu Dian Nesa.">
+    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="upgrade.css" />
 </head>
 <body>
-  <div class="bg-layer"></div>
-  <div class="bg-grid"></div>
-  <div class="nav-wrap">
-    <nav class="navbar">
-      <a href="#top" class="brand"><span class="brand-dot"></span>DianLab</a>
-      <div class="nav-links">
-        <a href="#about">Tentang</a>
-        <a href="#experience">Pengalaman</a>
-        <a href="#projects">Proyek</a>
-        <a href="#certifications">Sertifikasi</a>
-        <a href="#contact">Kontak</a>
-      </div>
-      <button type="button" class="theme-btn" id="themeToggle">☀ Light</button>
-    </nav>
-  </div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <header class="hero" id="top">
-    <div class="hero-watermark">PORTFOLIO</div>
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="status-pill"><span class="status-dot"></span>Open to Work &amp; Collaboration · Lampung</div>
-          <h1>Halo, saya<br /><span class="grad-text">M. Wahyu Dian Nesa</span></h1>
-          <p class="hero-desc">Lulusan Akuntansi Keuangan Lembaga (SMKN 01 Kotabumi) yang membangun solusi <strong>Data Analytics</strong>, <strong>Applied AI</strong>, dan <strong>Cybersecurity / OSINT</strong>.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Lihat Proyek ↗</a>
-            <a href="#certifications" class="btn btn-ghost">Cek Sertifikasi</a>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="#top" class="brand">Dian<span>Lab</span></a>
+            <nav class="nav-links">
+                <a href="#tentang">Tentang</a>
+                <a href="#studi-kasus">Proyek</a>
+                <a href="#toolkit">Toolkit</a>
+                <a href="#profil">Profil</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+            <span class="nav-status"><span class="dot"></span>OPEN</span>
+        </div>
+    </header>
+
+    <main id="top" class="container">
+        <!-- HERO -->
+        <section class="hero reveal">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="eyebrow">DATA · AI · SECURITY TOOLKIT</div>
+                    <h1>M. Wahyu <span class="scramble" data-text="Dian">Dian</span> Nesa</h1>
+                    <p class="hero-sub">
+                        Mengubah data mentah menjadi keputusan yang jelas, sekaligus membangun alat bantu <strong>Python</strong>, <strong>AI terapan</strong>, dan <strong>OSINT edukatif</strong> yang rapi, ringan, dan aman.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#studi-kasus" class="btn btn-primary ripple">Lihat Studi Kasus</a>
+                        <a href="#toolkit" class="btn btn-ghost ripple">Coba Mini-Toolkit</a>
+                    </div>
+                    <div class="hero-mini-stats">
+                        <div class="mini-stat"><strong class="count-up" data-target="485" data-suffix="">0</strong><span>Baris Data Valid</span></div>
+                        <div class="mini-stat"><strong class="count-up" data-target="4" data-suffix=" Tools">0</strong><span>Toolkit Lokal</span></div>
+                        <div class="mini-stat"><strong class="count-up" data-target="6" data-suffix="">0</strong><span>Sertifikasi</span></div>
+                    </div>
+                </div>
+
+                <!-- FOTO PROFIL MISTERI -> DECRYPT -->
+                <div class="hero-photo-wrap mystery-card locked tilt-card" id="identityCard" data-tilt="8" role="button" tabindex="0" aria-label="Sentuh untuk membuka foto profil">
+                    <div class="spotlight"></div>
+                    <img src="assets/foto.jpg" alt="Foto M. Wahyu Dian Nesa" class="hero-photo">
+                    <div class="mystery-overlay">
+                        <div class="scan-beam"></div>
+                        <div class="mystery-avatar">
+                            <svg viewBox="0 0 80 80" aria-hidden="true">
+                                <circle cx="40" cy="30" r="14"/>
+                                <path d="M16 70c2-16 14-24 24-24s22 8 24 24"/>
+                            </svg>
+                        </div>
+                        <div class="mystery-label" id="mysteryLabel">CLASSIFIED // ANON</div>
+                        <div class="mystery-hint">TAP TO DECRYPT</div>
+                    </div>
+                    <div class="photo-badge">
+                        <span class="dot"></span> <span id="photoBadgeText">IDENTITY LOCKED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. TENTANG & DOSSIER -->
+        <section id="tentang" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>Tentang &amp; Pendekatan Kerja</h2>
+            </div>
+            <p class="section-desc">
+                Memadukan latar belakang <strong>Akuntansi</strong>, pengalaman administrasi database di <strong>BPS</strong>, serta eksplorasi <strong>Python, Data Science, AI, dan keamanan siber</strong>. Sentuh kartu di bawah untuk membuka detailnya.
+            </p>
+
+            <div class="grid-3" style="margin-bottom: 14px;">
+                <article class="card tilt-card pillar-card">
+                    <div class="spotlight"></div>
+                    <span class="pillar-icon">01 //</span>
+                    <h3>Data Terstruktur</h3>
+                    <p>Audit data ganda, validasi anomali tanggal, sampai penyusunan dashboard KPI yang langsung bisa dipakai.</p>
+                </article>
+                <article class="card tilt-card pillar-card">
+                    <div class="spotlight"></div>
+                    <span class="pillar-icon">02 //</span>
+                    <h3>AI &amp; Otomatisasi</h3>
+                    <p>Memanfaatkan Python dan LLM API untuk merangkum log, mempercepat analisis, serta membangun alur kerja CLI.</p>
+                </article>
+                <article class="card tilt-card pillar-card">
+                    <div class="spotlight"></div>
+                    <span class="pillar-icon">03 //</span>
+                    <h3>Security Mindset</h3>
+                    <p>Merancang utilitas publik agar berjalan 100% di browser tanpa menyimpan atau membocorkan data pengguna.</p>
+                </article>
+            </div>
+
+            <div class="dossier-grid">
+                <div class="card dossier-card tilt-card" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">BIO // SUMMARY</span>
+                            <h3>M. Wahyu Dian Nesa</h3>
+                            <p class="dossier-teaser">Lampung · Fokus Data, AI &amp; Security</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Fokus Utama:</strong> Pembersihan data, visualisasi KPI, Python &amp; AI terapan</li>
+                            <li><strong>Pendidikan:</strong> Akuntansi (SMKN 01 Kotabumi, 2022–2025)</li>
+                            <li><strong>Workflow:</strong> Linux/Termux, Python &amp; GitHub</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card dossier-card tilt-card" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">EXPERIENCE // PKL</span>
+                            <h3>Administrator Database — BPS</h3>
+                            <p class="dossier-teaser">Agu 2024 – Des 2024 · Data Terstruktur</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Peran:</strong> Mendukung pengelolaan &amp; administrasi database di Badan Pusat Statistik</li>
+                            <li><strong>Skill Terlatih:</strong> Pengumpulan data rapi, validasi input &amp; analisis terstruktur</li>
+                            <li><strong>Prinsip Kerja:</strong> Teliti pada angka dan dokumentasi yang mudah diaudit</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card dossier-card tilt-card" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">CREDENTIALS // 2026</span>
+                            <h3>Sertifikasi &amp; Bahasa</h3>
+                            <p class="dossier-teaser">Azure, Fabric, ASEAN Foundation &amp; BNSP</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                <li><strong>Dicoding (Microsoft):</strong> Azure GenAI (ID: 53XEMYMNOPRN) &amp; Microsoft Fabric (ID: 53XEMYE49PRN)</li>
+                <li><strong>Dicoding (AWS):</strong> Kiro SDD (ID: 1OP87N9D1ZQK) &amp; Cloud &amp; Gen AI (ID: MRZMV82MLZYQ)</li>
+                <li><strong>Dicoding (Google Dev):</strong> Python (ID: 2VX3V0N5QPYQ) &amp; Machine Learning (ID: JMZVLO1EQXN9)</li>
+                <li><strong>BNSP:</strong> Akuntansi &amp; Keuangan Lembaga Level II (No: 69200 4311 2 0000023 2024)</li>
+                <li><strong>ASEAN Foundation:</strong> AI Career Readiness &amp; Responsible Digital Citizens (Sep 2026)</li>
+                <li><strong>Penghargaan:</strong> Rekor MURI Tes Psikologi Daring HUT ke-81 TNI (Sep 2026)</li>
+                <li><strong>Bahasa:</strong> Indonesia (native) · Inggris B1 (Dokter Speaking Skor 473, Reg: 0656/IV/2025)</li>
+              </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. STUDI KASUS & PROYEK -->
+        <section id="studi-kasus" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>Studi Kasus &amp; Proyek</h2>
+            </div>
+
+            <!-- CASE STUDY 1: KONSTRUKSI -->
+            <article class="card project-featured tilt-card" data-tilt="3">
+                <div class="spotlight"></div>
+                <div class="project-top">
+                    <span class="badge">CASE STUDY · DATA ANALYTICS</span>
+                    <span class="stack-text">Google Sheets · Pivot Table · Looker Studio</span>
+                </div>
+                <h3>Analisis Anggaran Proyek Konstruksi (2023–Feb 2024)</h3>
+                <p>
+                    Audit menyeluruh terhadap 500 baris rekap proyek konstruksi di delapan kota. Setelah pembersihan data (hapus ID ganda, data uji, dan tanggal tidak logis), diperoleh 485 proyek valid dengan temuan utama: <strong>Gedung dan Jembatan menyerap ±70% total anggaran</strong>.
+                </p>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <strong class="count-up" data-target="485" data-suffix="">0</strong>
+                        <span>proyek valid</span>
+                    </div>
+                    <div class="kpi-card">
+                        <strong>Rp1,31 T</strong>
+                        <span>total anggaran</span>
+                    </div>
+                    <div class="kpi-card">
+                        <strong class="count-up" data-target="194" data-suffix=" hari">0</strong>
+                        <span>rata-rata durasi</span>
+                    </div>
+                    <div class="kpi-card">
+                        <strong>Rp177 M</strong>
+                        <span>tanpa data kontraktor</span>
+                    </div>
+                </div>
+
+                <div class="chart-board">
+                    <div class="tabs chart-tabs" role="group" aria-label="Pilih grafik analisis">
+                        <button type="button" class="tab chart-tab ripple active" data-chart="jenis">Jenis Proyek</button>
+                        <button type="button" class="tab chart-tab ripple" data-chart="lokasi">Lokasi</button>
+                        <button type="button" class="tab chart-tab ripple" data-chart="kontraktor">Kontraktor</button>
+                        <button type="button" class="tab chart-tab ripple" data-chart="durasi">Durasi</button>
+                    </div>
+                    <div class="chart-header-row">
+                        <div class="chart-title" id="chartTitle"></div>
+                        <span class="chart-hint">Sentuh batang untuk sorot</span>
+                    </div>
+                    <div class="bars" id="chartBars"></div>
+                    <div class="insight-box" id="chartInsight"></div>
+                </div>
+
+                <div class="accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Langkah Pembersihan Data &amp; Rumus Google Sheets</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <div class="details-grid">
+                            <ul>
+                                <li>500 baris awal menjadi 485 proyek valid</li>
+                                <li>Hapus 1 ID ganda (<code>CN-0192-2023</code>) &amp; 1 data uji (<code>CN-9999-2024</code>)</li>
+                                <li>Keluarkan 13 baris dengan tanggal selesai sebelum mulai</li>
+                                <li>Seragamkan format tanggal &amp; isi kontraktor kosong dengan “Tidak diketahui”</li>
+                            </ul>
+                            <pre>Durasi:     =H2-G2
+Kontraktor: =IF(ISBLANK(H2),"Tidak diketahui",H2)
+Duplikat:   =COUNTIF(A:A,A2)&gt;1
+Valid:      =QUERY(A:I,"select * where I &gt; 0 and A &lt;&gt; 'CN-9999-2024'")
+Total:      =SUMIF(B:B,"Gedung",G:G)</pre>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROYEK DOSSIER INTERAKTIF -->
+            <div class="grid-2 project-dossier-grid">
+
+          <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+            <div class="spotlight"></div>
+            <div class="project-top">
+              <span class="badge badge-sage">PROJECT · AUDIT &amp; AI</span>
+              <span class="stack-text">Python · SQLite · JavaScript · Chart.js</span>
+            </div>
+            <div class="dossier-top">
+              <div>
+                <h3>FinGuard AI</h3>
+                <p class="dossier-teaser">Tap untuk detail audit forensik, live demo &amp; repository</p>
+              </div>
+              <span class="dossier-toggle">+</span>
+            </div>
+            <div class="dossier-body">
+              <p class="project-desc">
+                Platform audit keuangan global berbasis web &amp; SQLite dengan dukungan multi-currency/multi-bahasa, deteksi anomali Z-score real-time, Duplicate Payment Detector, Round-Number red flag, Benford's Law check, serta AI Audit Assistant.
+              </p>
+              <ul class="dossier-list">
+                <li><strong>Arsitektur:</strong> Hybrid Python + SQLite &amp; Client-Side Web Dashboard</li>
+                <li><strong>Fitur Inti:</strong> Audit Health Score (0-100), Upload CSV &amp; Export PDF/CSV</li>
+              </ul>
+              <div class="contact-actions">
+                <a class="btn btn-small btn-primary ripple" href="https://mobilewahyu85-dev.github.io/finguard-ai/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live Demo ↗</a>
+                <a class="btn btn-small btn-ghost ripple" href="https://github.com/mobilewahyu85-dev/finguard-ai" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://mobilewahyu85-dev.github.io/finguard-ai/" onclick="event.stopPropagation()">Salin Link</button>
+              </div>
+            </div>
+          </article>
+
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · SECURITY &amp; AI</span>
+                        <span class="stack-text">Python · Flask · Leaflet · AI</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>Nexus OSINT + AI Edge Server</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Dashboard intelijen ringan berbasis Linux/Termux dengan peta interaktif OpenStreetMap &amp; Leaflet, validasi nomor telepon &amp; jejak username, deteksi VPN/Tor, peringatan Telegram otomatis, serta ringkasan audit log berbasis AI.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Arsitektur:</strong> Modular Flask + SQLite</li>
+                            <li><strong>Output:</strong> Export laporan ke format CSV &amp; JSON</li>
+                            <li><strong>Visualisasi:</strong> Lokasi IP real-time di peta interaktif</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/nexus-osint-edge-server" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/nexus-osint-edge-server" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · WEB TOOLKIT</span>
+                        <span class="stack-text">HTML · CSS · Vanilla JS</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>DianLab Client-Side Toolkit</h3>
+                            <p class="dossier-teaser">Tap untuk detail fitur &amp; akses toolkit</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Suite alat bantu OSINT edukatif dan pemeriksaan keamanan dasar yang dirancang <strong>zero-backend</strong>: seluruh pemrosesan berjalan di perangkat pengunjung sehingga cepat, ringan, dan ramah privasi.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Isi:</strong> 4 utilitas aktif langsung di browser</li>
+                            <li><strong>Privasi:</strong> Tanpa pelacak atau penyimpanan data pengguna</li>
+                            <li><strong>Desain:</strong> Custom Obsidian &amp; Terracotta</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="#toolkit" onclick="event.stopPropagation()">Buka Toolkit ↓</a>
+                        </div>
+                    </div>
+                </article>
+            
+                <!-- PROJECT: PHISHLENS -->
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · SECURITY &amp; AI</span>
+                        <span class="stack-text">Python · Telegram · Docker</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>PhishLens — Phishing Detection Bot</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Bot Telegram berbasis Python untuk mendeteksi indikasi phishing pada pesan teks dan tautan mencurigakan menggunakan aturan heuristik serta penjelasan AI melalui OpenRouter.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Arsitektur:</strong> Heuristics + OpenRouter LLM + Health-Check Server (port 10000)</li>
+                            <li><strong>Deployment:</strong> Terkontainerisasi Docker &amp; live di Back4App Containers</li>
+                            <li><strong>Keamanan:</strong> Environment variables &amp; proteksi pre-commit hook EnvGuard</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/PhishLens_bytele" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/PhishLens_bytele" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT: ENVGUARD -->
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · DEVSECOPS CLI</span>
+                        <span class="stack-text">Python · Zero-Dep · GitHub Actions</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>EnvGuard — Secret &amp; .env Auditor</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Tool CLI Python ringan tanpa dependency eksternal untuk mendeteksi kebocoran API key/token, memvalidasi <code>.gitignore</code> dan sinkronisasi <code>.env.example</code>, serta memblokir commit berisiko.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Deteksi:</strong> Pola token (Telegram, OpenRouter, OpenAI, GitHub, AWS) dengan output tersamarkan</li>
+                            <li><strong>Otomasi Lokal:</strong> Installer Git pre-commit hook (<code>install_hook.sh</code>)</li>
+                            <li><strong>CI/CD:</strong> Integrasi pemindaian otomatis lewat GitHub Actions</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/envguard" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/envguard" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT: HEADERLENS -->
+                <article class="card dossier-card tilt-card project-dossier" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="project-top">
+                        <span class="badge badge-sage">PROJECT · WEB SECURITY</span>
+                        <span class="stack-text">Python · CLI · Zero-Dep</span>
+                    </div>
+                    <div class="dossier-top">
+                        <div>
+                            <h3>HeaderLens — HTTP Header Checker</h3>
+                            <p class="dossier-teaser">Tap untuk detail arsitektur &amp; repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <p class="project-desc">
+                            Utilitas CLI Python <em>zero-dependency</em> untuk mengaudit kelengkapan 6 HTTP security headers utama pada situs web dan menampilkan skor keamanan dalam bentuk persentase.
+                        </p>
+                        <ul class="dossier-list">
+                            <li><strong>Cakupan:</strong> HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer &amp; Permissions Policy</li>
+                            <li><strong>Output:</strong> Status <code>[OK]</code> / <code>[MISSING]</code> lengkap dengan rekomendasi fungsi tiap header</li>
+                            <li><strong>Keamanan Repo:</strong> Dilindungi Git pre-commit hook dari EnvGuard</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev/headerlens" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lihat Repository ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev/headerlens" onclick="event.stopPropagation()">Salin Link</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03. ALUR KERJA -->
+        <section class="section reveal">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>Alur Kerja Proyek</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 01</span>
+                    <h3>Kumpulkan &amp; Audit</h3>
+                    <p>Memetakan sumber data, mengenali duplikasi, nilai kosong, dan anomali format sejak awal.</p>
+                </div>
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 02</span>
+                    <h3>Bersihkan &amp; Olah</h3>
+                    <p>Standardisasi tipe data serta membuat rumus atau skrip Python yang mudah diaudit ulang.</p>
+                </div>
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 03</span>
+                    <h3>Visualisasikan</h3>
+                    <p>Menyusun grafik interaktif &amp; indikator utama agar pola penting langsung terlihat.</p>
+                </div>
+                <div class="card tilt-card step-card">
+                    <div class="spotlight"></div>
+                    <span class="step-num">STEP 04</span>
+                    <h3>Rekomendasi</h3>
+                    <p>Menerjemahkan angka menjadi langkah nyata yang praktis dan mudah dipresentasikan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. PUBLIC MINI-TOOLKIT -->
+        <section id="toolkit" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Public Mini-Toolkit</h2>
+            </div>
+            <p class="section-desc">Semua perhitungan berjalan lokal di browser kamu — tidak ada data yang disimpan atau dikirim ke server.</p>
+
+            <div class="tabs tool-tabs" role="tablist">
+                <button class="tab tool-tab ripple active" data-tab="phone" type="button">Cek Prefix HP</button>
+                <button class="tab tool-tab ripple" data-tab="dork" type="button">Dork Builder</button>
+                <button class="tab tool-tab ripple" data-tab="password" type="button">Password Check</button>
+                <button class="tab tool-tab ripple" data-tab="defang" type="button">URL Defanger</button>
+            </div>
+
+            <div class="card tool-panel active" id="panel-phone">
+                <h3>Analisis Prefix Nomor HP Indonesia</h3>
+                <p class="tool-sub">Deteksi format lokal/internasional, operator seluler berdasarkan 4 digit awal, dan validasi panjang digit.</p>
+                <div class="form-row">
+                    <input type="text" id="phoneInput" placeholder="Contoh: 081234567890 atau +62857..." inputmode="tel">
+                    <button type="button" class="btn btn-primary ripple" id="btnCheckPhone">Analisis</button>
+                </div>
+                <div id="phoneResult" class="result-box hidden"></div>
+            </div>
+
+            <div class="card tool-panel" id="panel-dork">
+                <h3>Google Dork Builder (Edukasi)</h3>
+                <p class="tool-sub">Susun query pencarian lanjutan untuk audit jejak digital atau riset sumber terbuka secara cepat.</p>
+                <div class="form-grid">
+                    <input type="text" id="dorkTarget" placeholder="Target: domain.com, username, atau nama">
+                    <select id="dorkCategory">
+                        <option value="pdf">Cari Dokumen Publik (PDF / DOC)</option>
+                        <option value="username">Jejak Username di Forum / Sosmed</option>
+                        <option value="sub">Cek Subdomain Terindeks</option>
+                        <option value="config">Pencarian Berkas Sensitif (Audit)</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary ripple" id="btnBuildDork">Buat Query Dork</button>
+                <div id="dorkResult" class="result-box hidden"></div>
+            </div>
+
+            <div class="card tool-panel" id="panel-password">
+                <h3>Password Strength &amp; Entropy Checker</h3>
+                <p class="tool-sub">Uji ketahanan kombinasi karakter password beserta estimasi entropi (bits) langsung di perangkat.</p>
+                <div class="pw-wrap">
+                    <input type="password" id="pwInput" placeholder="Ketik password untuk diuji secara lokal...">
+                    <button type="button" class="pw-toggle" id="pwToggle">SHOW</button>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="pwMeter"></div></div>
+                <div id="pwStats" class="pw-stats">Masukkan password untuk melihat estimasi entropi dan kekuatan.</div>
+            </div>
+
+            <div class="card tool-panel" id="panel-defang">
+                <h3>URL &amp; IP Defanger (Keamanan Laporan)</h3>
+                <p class="tool-sub">Ubah link atau IP mencurigakan menjadi teks aman (<code>hxxp://</code> dan <code>[.]</code>) agar tidak tidak sengaja terklik.</p>
+                <div class="form-row">
+                    <input type="text" id="defangInput" placeholder="Contoh: https://contoh-situs.com atau 192.168.1.1">
+                    <button type="button" class="btn btn-primary ripple" id="btnDefang">Defang</button>
+                </div>
+                <div id="defangResult" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- 05. PROFIL, SKILL & SERTIFIKASI -->
+        <section id="profil" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Keterampilan &amp; Sertifikasi</h2>
+            </div>
+
+            <div class="card tilt-card" style="margin-bottom: 16px;">
+                <div class="spotlight"></div>
+                <h3>Keterampilan Teknis &amp; Bahasa</h3>
+                <div class="tag-list interactive-tags">
+                    <span>Analisis Data</span>
+                    <span>Manajemen Database</span>
+                    <span>Google Sheets</span>
+                    <span>MS Excel</span>
+                    <span>Looker Studio</span>
+                    <span>Generative AI</span>
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLite</span>
+                    <span>HTML/CSS/JS</span>
+                    <span>Linux / Termux</span>
+                    <span>Git &amp; GitHub</span>
+                </div>
+                <p class="lang-note">Bahasa: <strong>Indonesia</strong> (penutur asli) · <strong>Inggris B1</strong> (percakapan)</p>
+            </div>
+
+            <div class="tabs cert-tabs" role="tablist">
+                <button type="button" class="tab cert-tab ripple active" data-filter="all">Semua (6)</button>
+                <button type="button" class="tab cert-tab ripple" data-filter="ai">Data &amp; AI</button>
+                <button type="button" class="tab cert-tab ripple" data-filter="general">Digital &amp; Kompetensi</button>
+            </div>
+
+            <div class="cert-grid" id="certGrid">
+                <div class="card tilt-card cert-card" data-cat="ai">
+                    <div class="spotlight"></div>
+                    <strong>Building Generative AI Applications with Microsoft Azure</strong>
+                    <span>Dicoding Indonesia · Microsoft · 8 Jam · Sep 2026–Sep 2029</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">Azure AI Foundry, RAG, Prompt Flow, Responsible AI</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="53XEMYMNOPRN">ID: 53XEMYMNOPRN ⧉</button>
+            <a class="copy-chip ripple" href="https://www.dicoding.com/certificates/53XEMYMNOPRN" target="_blank" rel="noopener">Verifikasi ↗</a>
           </div>
-          <div class="chip-row">
-            <span class="chip">Python</span><span class="chip">SQLite &amp; SQL</span><span class="chip">Data Science</span>
-            <span class="chip">Forensic Audit</span><span class="chip">Applied AI</span><span class="chip">Termux / Linux</span>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="ai">
+                    <div class="spotlight"></div>
+                    <strong>Applied Data Science with Microsoft Fabric</strong>
+                    <span>Dicoding Indonesia · Microsoft · 6 Jam · Sep 2026–Sep 2029</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">Data Science, Data Wrangler, MLflow, Batch Prediction</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="53XEMYE49PRN">ID: 53XEMYE49PRN ⧉</button>
+            <a class="copy-chip ripple" href="https://www.dicoding.com/certificates/53XEMYE49PRN" target="_blank" rel="noopener">Verifikasi ↗</a>
+          </div>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="ai">
+                    <div class="spotlight"></div>
+                    <strong>AI Career Readiness Training</strong>
+          <span>ASEAN Foundation (dukungan LinkedIn) · 30 Sep 2026</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">ASEAN Ahead AI Career Readiness (ada.aseanfoundation.org)</span>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="general">
+                    <div class="spotlight"></div>
+                    <strong>Responsible Digital Citizens</strong>
+          <span>ASEAN Foundation (dukungan Google.org) · 30 Sep 2026</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">ASEAN Digital Literacy Programme (ada.aseanfoundation.org)</span>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="general">
+                    <div class="spotlight"></div>
+                    <strong>Sertifikat Kompetensi (BNSP)</strong>
+          <span>LSP SMKN 1 Kotabumi · Nov 2024–Nov 2027</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">KKNI Level II Akuntansi &amp; Keuangan Lembaga (7 Unit: Jurnal, Buku Besar, Laporan Keuangan, Spreadsheet, Komputer Akuntansi)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="69200 4311 2 0000023 2024">No: 69200 4311 2 0000023 2024 ⧉</button>
+            <button type="button" class="copy-chip ripple" data-copy="M.777 00023 2024">Reg: M.777 00023 2024 ⧉</button>
+          </div>
+                </div>
+                <div class="card tilt-card cert-card" data-cat="general">
+                    <div class="spotlight"></div>
+                    <strong>Dokter Speaking Certificate</strong>
+          <span>English Proficiency Test (Prediction TOEFL) · Apr 2025–Apr 2027</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">Skor: 473 (Listening: 46 · Structure: 50 · Reading: 46)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="0656/IV/2025">Reg: 0656/IV/2025 ⧉</button>
+          </div>
+                </div>
+            
+        <div class="card tilt-card cert-card" data-cat="ai">
+          <div class="spotlight"></div>
+          <strong>Spec-Driven Development dengan Kiro</strong>
+          <span>Dicoding Indonesia · AWS · 10 Jam · Okt 2026–Okt 2029</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">SDD, AI Workflow, Spec Architecture</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="1OP87N9D1ZQK">ID: 1OP87N9D1ZQK ⧉</button>
+            <a class="copy-chip ripple" href="https://www.dicoding.com/certificates/1OP87N9D1ZQK" target="_blank" rel="noopener">Verifikasi ↗</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="avatar-frame">
-            <div class="avatar-placeholder">
-              <div class="avatar-monogram">DN</div>
-              <p class="mono" style="font-size:0.8rem;color:var(--muted);">mobilewahyu85-dev<br />DianLab Builder</p>
-            </div>
+        <div class="card tilt-card cert-card" data-cat="ai">
+          <div class="spotlight"></div>
+          <strong>Belajar Dasar Cloud dan Gen AI di AWS</strong>
+          <span>Dicoding Indonesia · AWS · 13 Jam · Okt 2026–Okt 2029</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">AWS Cloud, IAM, Gen AI Fundamentals</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="MRZMV82MLZYQ">ID: MRZMV82MLZYQ ⧉</button>
+            <a class="copy-chip ripple" href="https://www.dicoding.com/certificates/MRZMV82MLZYQ" target="_blank" rel="noopener">Verifikasi ↗</a>
           </div>
-          <div class="role-badge">Data · AI · Security Builder</div>
+        </div>
+        <div class="card tilt-card cert-card" data-cat="ai">
+          <div class="spotlight"></div>
+          <strong>Memulai Pemrograman dengan Python</strong>
+          <span>Dicoding Indonesia · Google Dev · 60 Jam · Des 2026–Des 2029</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">Python, OOP, Unit Testing, Control Flow</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="2VX3V0N5QPYQ">ID: 2VX3V0N5QPYQ ⧉</button>
+            <a class="copy-chip ripple" href="https://www.dicoding.com/certificates/2VX3V0N5QPYQ" target="_blank" rel="noopener">Verifikasi ↗</a>
+          </div>
+        </div>
+        <div class="card tilt-card cert-card" data-cat="ai">
+          <div class="spotlight"></div>
+          <strong>Belajar Machine Learning untuk Pemula</strong>
+          <span>Dicoding Indonesia · Google Dev · 90 Jam · Des 2026–Des 2029</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">ML Workflow, Klasifikasi, Regresi, Clustering, Tuning</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="copy-chip ripple" data-copy="JMZVLO1EQXN9">ID: JMZVLO1EQXN9 ⧉</button>
+            <a class="copy-chip ripple" href="https://www.dicoding.com/certificates/JMZVLO1EQXN9" target="_blank" rel="noopener">Verifikasi ↗</a>
+          </div>
+        </div>
+      
+        <div class="card tilt-card cert-card" data-cat="general">
+          <div class="spotlight"></div>
+          <strong>Piagam Penghargaan Rekor MURI</strong>
+          <span>Panglima TNI · 19 Sep 2026</span>
+          <span style="display:block;font-size:0.78rem;opacity:0.8;margin-top:4px;">Tes Psikologi (Psikotes) Daring Peserta Terbanyak — HUT ke-81 TNI 2026</span>
         </div>
       </div>
-    </div>
-  </header>
+        </section>
 
-  <section id="about" class="reveal">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">01 // Tentang Saya</span><h2>Akuntansi × Data × Keamanan Siber</h2></div></div>
-      <p style="max-width:780px;color:var(--muted);font-size:1.02rem;">Terbiasa bekerja dengan data terstruktur—mulai dari pencatatan jurnal, pembersihan dataset ratusan baris, hingga merancang sistem deteksi anomali keuangan berbasis Z-score dan Benford's Law. Semua proyek dikembangkan dari Linux/Termux dengan proteksi repo <code>EnvGuard</code>.</p>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-num">11</div><div class="stat-label">Sertifikat &amp; Penghargaan Resmi</div></div>
-        <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Proyek AI, Audit &amp; Security Live</div></div>
-        <div class="stat-card"><div class="stat-num">187</div><div class="stat-label">Jam Belajar Terverifikasi (Dicoding)</div></div>
-        <div class="stat-card"><div class="stat-num">473</div><div class="stat-label">Skor Prediction TOEFL (Dokter Speaking)</div></div>
-      </div>
-    </div>
-  </section>
+        <!-- 06. FAQ -->
+        <section id="faq" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">06</span>
+                <h2>Pertanyaan Umum (FAQ)</h2>
+            </div>
+            <div class="faq-list">
+                <div class="card accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Apakah mini-toolkit di DianLab menyimpan data yang saya ketik?</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <p>Tidak. Semua alat (Cek Prefix HP, Dork Builder, Password Check, dan URL Defanger) berjalan 100% di sisi browser menggunakan JavaScript lokal tanpa mengirim input ke server.</p>
+                    </div>
+                </div>
+                <div class="card accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Terbuka untuk kesempatan kerja atau kolaborasi apa saja?</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <p>Terbuka untuk posisi magang, entry-level, maupun proyek kolaborasi di bidang analisis data, administrasi database, AI terapan, serta pengembangan web ringan.</p>
+                    </div>
+                </div>
+                <div class="card accordion">
+                    <button type="button" class="acc-trigger ripple" aria-expanded="false">
+                        <span>Mengapa nomor HP pribadi tidak dicantumkan di website ini?</span>
+                        <span class="acc-icon">+</span>
+                    </button>
+                    <div class="acc-content">
+                        <p>Untuk menjaga privasi dan menghindari spam otomatis di halaman publik. Jalur komunikasi resmi tersedia melalui Email, LinkedIn, dan GitHub di bagian kontak.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <section id="experience" class="reveal">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">02 // Pengalaman &amp; Pendidikan</span><h2>Rekam Jejak</h2></div></div>
-      <div class="exp-grid">
-        <article class="exp-card">
-          <div class="exp-meta">AGU 2024 – DES 2024 · PKL</div>
-          <h3>Administrator Database — BPS</h3>
-          <div class="exp-sub">Badan Pusat Statistik</div>
-          <ul><li>Input, verifikasi, dan pembersihan data terstruktur dalam volume besar.</li><li>Menjaga konsistensi format dan akurasi tabel untuk laporan.</li></ul>
-        </article>
-        <article class="exp-card blue">
-          <div class="exp-meta">2022 – 2025 · PENDIDIKAN</div>
-          <h3>Akuntansi &amp; Keuangan Lembaga</h3>
-          <div class="exp-sub">SMK Negeri 1 Kotabumi, Lampung Utara</div>
-          <ul><li>Tersertifikasi <strong>BNSP KKNI Level II</strong> Jasa Akuntansi &amp; Pembukuan (7 Unit).</li><li>Berpengalaman menyusun jurnal, buku besar, laporan keuangan, dan spreadsheet.</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
+        <!-- 07. KONTAK DOSSIER -->
+        <section id="kontak" class="section reveal">
+            <div class="section-head">
+                <span class="section-num">07</span>
+                <h2>Jalur Kontak &amp; Jaringan</h2>
+            </div>
+            <p class="section-desc">Sentuh tiap kartu untuk membuka detail lengkap Email, LinkedIn, dan GitHub.</p>
 
-  <section id="projects" class="reveal">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">03 // Proyek Unggulan</span><h2>Interactive Project Showcase</h2></div><span class="mono" style="font-size:0.78rem;color:var(--muted);">Klik panel untuk membuka detail →</span></div>
-      <div class="accordion-wrap" id="projectAccordion">
-        <article class="proj-panel active">
-          <div class="proj-collapsed-label">01 · FinGuard AI</div>
-          <div class="proj-content">
-            <div><span class="proj-tag">01 · Forensic Audit SaaS · SQLite</span><h3>FinGuard AI</h3>
-              <p>Dashboard audit keuangan global berbasis web &amp; SQLite dengan deteksi anomali Z-score real-time, Duplicate Payment Detector, Round-Number red flag, Benford's Law check, dan AI Audit Assistant.</p>
-              <ul class="proj-highlights"><li>Audit Health Score (0–100)</li><li>Upload CSV &amp; Export PDF/CSV</li><li>4 Dataset Uji Forensik</li><li>Python + SQLite Hybrid</li></ul>
-            </div>
-            <div class="proj-actions">
-              <a class="btn btn-primary btn-sm" href="https://mobilewahyu85-dev.github.io/finguard-ai/" target="_blank" rel="noopener">Live Demo ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/mobilewahyu85-dev/finguard-ai" target="_blank" rel="noopener">Repository ↗</a>
-            </div>
-          </div>
-        </article>
-        <article class="proj-panel">
-          <div class="proj-collapsed-label">02 · Nexus OSINT</div>
-          <div class="proj-content">
-            <div><span class="proj-tag">02 · Security &amp; AI · Edge Server</span><h3>Nexus OSINT + AI Edge Server</h3>
-              <p>Dashboard intelijen berbasis Linux/Termux dengan peta interaktif OpenStreetMap &amp; Leaflet, validasi nomor telepon, deteksi VPN/Tor, peringatan Telegram otomatis, dan ringkasan audit log AI.</p>
-              <ul class="proj-highlights"><li>Modular Flask + SQLite</li><li>Lokasi IP Real-Time</li><li>Export CSV &amp; JSON</li><li>Alert Telegram Otomatis</li></ul>
-            </div>
-            <div class="proj-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/mobilewahyu85-dev/nexus-osint-edge-server" target="_blank" rel="noopener">Repository ↗</a>
-              <button type="button" class="btn btn-ghost btn-sm" data-copy="https://github.com/mobilewahyu85-dev/nexus-osint-edge-server">Salin Link</button>
-            </div>
-          </div>
-        </article>
-        <article class="proj-panel">
-          <div class="proj-collapsed-label">03 · PhishLens Bot</div>
-          <div class="proj-content">
-            <div><span class="proj-tag">03 · Telegram Bot · Security AI</span><h3>PhishLens — Phishing Detection Bot</h3>
-              <p>Bot Telegram Python untuk mendeteksi indikasi phishing pada pesan teks dan tautan mencurigakan menggunakan aturan heuristik serta penjelasan AI via OpenRouter.</p>
-              <ul class="proj-highlights"><li>Heuristics + OpenRouter LLM</li><li>Terkontainerisasi Docker</li><li>Live di Back4App</li><li>Health-Check Port 10000</li></ul>
-            </div>
-            <div class="proj-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/mobilewahyu85-dev/PhishLens_bytel" target="_blank" rel="noopener">Repository ↗</a>
-              <button type="button" class="btn btn-ghost btn-sm" data-copy="https://github.com/mobilewahyu85-dev/PhishLens_bytel">Salin Link</button>
-            </div>
-          </div>
-        </article>
-        <article class="proj-panel">
-          <div class="proj-collapsed-label">04 · EnvGuard CLI</div>
-          <div class="proj-content">
-            <div><span class="proj-tag">04 · DevSecOps CLI · Zero-Dep</span><h3>EnvGuard — Secret &amp; .env Auditor</h3>
-              <p>Tool CLI Python zero-dependency untuk mendeteksi kebocoran API key/token, memvalidasi <code>.gitignore</code> &amp; <code>.env.example</code>, serta memblokir commit berisiko via pre-commit hook.</p>
-              <ul class="proj-highlights"><li>Deteksi Token Multi-Provider</li><li>Git Pre-Commit Hook</li><li>Output Tersamarkan</li><li>Siap GitHub Actions</li></ul>
-            </div>
-            <div class="proj-actions"><a class="btn btn-primary btn-sm" href="https://github.com/mobilewahyu85-dev" target="_blank" rel="noopener">Lihat GitHub ↗</a></div>
-          </div>
-        </article>
-        <article class="proj-panel">
-          <div class="proj-collapsed-label">05 · HeaderLens</div>
-          <div class="proj-content">
-            <div><span class="proj-tag">05 · Web Security · CLI</span><h3>HeaderLens — HTTP Header Checker</h3>
-              <p>Utilitas CLI Python zero-dependency untuk mengaudit kelengkapan 6 HTTP security headers utama pada situs web dan menampilkan skor keamanan dalam persentase.</p>
-              <ul class="proj-highlights"><li>HSTS, CSP, X-Frame-Options</li><li>X-Content-Type &amp; Permissions</li><li>Status [OK] / [MISSING]</li><li>Skor &amp; Rekomendasi</li></ul>
-            </div>
-            <div class="proj-actions"><a class="btn btn-primary btn-sm" href="https://github.com/mobilewahyu85-dev" target="_blank" rel="noopener">Lihat GitHub ↗</a></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section id="certifications" class="reveal">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">04 // Kredensial &amp; Penghargaan</span><h2>Sertifikasi Terverifikasi</h2></div></div>
-      <div class="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="all">Semua (11)</button>
-        <button type="button" class="filter-btn" data-filter="dicoding">Dicoding (6)</button>
-        <button type="button" class="filter-btn" data-filter="prof">BNSP &amp; Bahasa (2)</button>
-        <button type="button" class="filter-btn" data-filter="award">ASEAN &amp; MURI (3)</button>
-      </div>
-      <div class="cert-grid" id="certGrid">
-        <article class="cert-card" data-cat="dicoding"><div><div class="cert-issuer">DICODING · GOOGLE DEV · 90 JAM</div><h3>Belajar Machine Learning untuk Pemula</h3><div class="cert-meta">Des 2026–Des 2029 · Klasifikasi, Regresi, Clustering, Tuning</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="JMZVLO1EQXN9">ID: JMZVLO1EQXN9 ⧉</button><a class="copy-chip" href="https://www.dicoding.com/certificates/JMZVLO1EQXN9" target="_blank" rel="noopener">Verifikasi ↗</a></div></article>
-        <article class="cert-card" data-cat="dicoding"><div><div class="cert-issuer">DICODING · GOOGLE DEV · 60 JAM</div><h3>Memulai Pemrograman dengan Python</h3><div class="cert-meta">Des 2026–Des 2029 · Python, OOP, Unit Testing, Control Flow</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="2VX3V0N5QPYQ">ID: 2VX3V0N5QPYQ ⧉</button><a class="copy-chip" href="https://www.dicoding.com/certificates/2VX3V0N5QPYQ" target="_blank" rel="noopener">Verifikasi ↗</a></div></article>
-        <article class="cert-card" data-cat="dicoding"><div><div class="cert-issuer">DICODING · AWS · 13 JAM</div><h3>Belajar Dasar Cloud dan Gen AI di AWS</h3><div class="cert-meta">Okt 2026–Okt 2029 · AWS Cloud, IAM, Gen AI Fundamentals</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="MRZMV82MLZYQ">ID: MRZMV82MLZYQ ⧉</button><a class="copy-chip" href="https://www.dicoding.com/certificates/MRZMV82MLZYQ" target="_blank" rel="noopener">Verifikasi ↗</a></div></article>
-        <article class="cert-card" data-cat="dicoding"><div><div class="cert-issuer">DICODING · AWS · 10 JAM</div><h3>Spec-Driven Development dengan Kiro</h3><div class="cert-meta">Okt 2026–Okt 2029 · SDD, AI Workflow, Spec Architecture</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="1OP87N9D1ZQK">ID: 1OP87N9D1ZQK ⧉</button><a class="copy-chip" href="https://www.dicoding.com/certificates/1OP87N9D1ZQK" target="_blank" rel="noopener">Verifikasi ↗</a></div></article>
-        <article class="cert-card" data-cat="dicoding"><div><div class="cert-issuer">DICODING · MICROSOFT · 8 JAM</div><h3>Membangun Aplikasi Gen AI dengan Microsoft Azure</h3><div class="cert-meta">Sep 2026–Sep 2029 · Azure AI Foundry, RAG, Responsible AI</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="53XEMYMNOPRN">ID: 53XEMYMNOPRN ⧉</button><a class="copy-chip" href="https://www.dicoding.com/certificates/53XEMYMNOPRN" target="_blank" rel="noopener">Verifikasi ↗</a></div></article>
-        <article class="cert-card" data-cat="dicoding"><div><div class="cert-issuer">DICODING · MICROSOFT · 6 JAM</div><h3>Belajar Penerapan Data Science dengan Microsoft Fabric</h3><div class="cert-meta">Sep 2026–Sep 2029 · Data Wrangler, MLflow, Batch Prediction</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="53XEMYE49PRN">ID: 53XEMYE49PRN ⧉</button><a class="copy-chip" href="https://www.dicoding.com/certificates/53XEMYE49PRN" target="_blank" rel="noopener">Verifikasi ↗</a></div></article>
-        <article class="cert-card" data-cat="prof"><div><div class="cert-issuer">BNSP · LSP SMKN 1 KOTABUMI</div><h3>Sertifikat Kompetensi Akuntansi (KKNI Level II)</h3><div class="cert-meta">Nov 2024–Nov 2027 · 7 Unit: Jurnal, Buku Besar, Laporan Keuangan, Spreadsheet</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="69200 4311 2 0000023 2024">No: 69200…2024 ⧉</button><button type="button" class="copy-chip" data-copy="M.777 00023 2024">Reg: M.777…2024 ⧉</button></div></article>
-        <article class="cert-card" data-cat="prof"><div><div class="cert-issuer">DOKTER SPEAKING · TOEFL PREDICTION</div><h3>English Proficiency Test</h3><div class="cert-meta">Apr 2025–Apr 2027 · Skor 473 (L: 46 · S: 50 · R: 46)</div></div><div class="cert-actions"><button type="button" class="copy-chip" data-copy="0656/IV/2025">Reg: 0656/IV/2025 ⧉</button></div></article>
-        <article class="cert-card" data-cat="award"><div><div class="cert-issuer">ASEAN FOUNDATION · LINKEDIN</div><h3>AI Career Readiness Training</h3><div class="cert-meta">30 Sep 2026 · ASEAN Ahead (ada.aseanfoundation.org)</div></div></article>
-        <article class="cert-card" data-cat="award"><div><div class="cert-issuer">ASEAN FOUNDATION · GOOGLE.ORG</div><h3>Responsible Digital Citizens</h3><div class="cert-meta">30 Sep 2026 · ASEAN Digital Literacy Programme</div></div></article>
-        <article class="cert-card" data-cat="award"><div><div class="cert-issuer">PANGLIMA TNI · REKOR MURI</div><h3>Piagam Penghargaan Rekor MURI</h3><div class="cert-meta">19 Sep 2026 · Tes Psikologi Daring Terbanyak HUT ke-81 TNI</div></div></article>
-      </div>
-    </div>
-  </section>
+            <div class="dossier-grid contact-dossier-grid">
+                <div class="card dossier-card tilt-card contact-item" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">CHANNEL // EMAIL</span>
+                            <h3>Email Langsung</h3>
+                            <p class="dossier-teaser">Tap untuk membuka alamat email</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Alamat:</strong> <code class="contact-code">mobilewahyu85@gmail.com</code></li>
+                            <li><strong>Tujuan:</strong> Magang, kerja, dan kolaborasi proyek</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="mailto:mobilewahyu85@gmail.com" onclick="event.stopPropagation()">Kirim Email ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="mobilewahyu85@gmail.com" onclick="event.stopPropagation()">Salin</button>
+                        </div>
+                    </div>
+                </div>
 
-  <section id="contact" class="reveal">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">05 // Kontak</span><h2>Mari Terhubung &amp; Berkolaborasi</h2></div></div>
-      <div class="contact-grid">
-        <div class="contact-box">
-          <h3>Jalur Langsung</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">Terbuka untuk peluang kerja Data/Admin/IT, proyek web, maupun kolaborasi keamanan &amp; AI.</p>
-          <a href="https://github.com/mobilewahyu85-dev" target="_blank" rel="noopener" class="contact-link"><span>GitHub — mobilewahyu85-dev</span><span>↗</span></a>
-          <a href="https://mobilewahyu85-dev.github.io/ebook-keamanan-ai/" target="_blank" rel="noopener" class="contact-link"><span>E-Book Keamanan AI (DianLab)</span><span>↗</span></a>
-          <button type="button" class="contact-link" style="width:100%;background:transparent;cursor:pointer;" data-copy="https://mobilewahyu85-dev.github.io/Dianlab-web/"><span>Salin Link Portofolio Ini</span><span>⧉</span></button>
-        </div>
-        <div class="contact-box">
-          <h3>Kirim Pesan Cepat</h3>
-          <form id="contactForm" style="margin-top:12px;">
-            <div class="form-field"><label for="cname">Nama</label><input id="cname" type="text" placeholder="Nama kamu / perusahaan" required /></div>
-            <div class="form-field"><label for="cmsg">Pesan</label><textarea id="cmsg" rows="4" placeholder="Halo Dian, saya tertarik berdiskusi soal..." required></textarea></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Salin Format Pesan</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+                <div class="card dossier-card tilt-card contact-item" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">NETWORK // LINKEDIN</span>
+                            <h3>Profil LinkedIn</h3>
+                            <p class="dossier-teaser">Tap untuk membuka tautan profil</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Handle:</strong> <code class="contact-code">/in/m-wahyu-dian-nesa-0145bb376</code></li>
+                            <li><strong>Isi:</strong> Pengalaman BPS, sertifikasi &amp; pembaruan karier</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://www.linkedin.com/in/m-wahyu-dian-nesa-0145bb376" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buka LinkedIn ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://www.linkedin.com/in/m-wahyu-dian-nesa-0145bb376" onclick="event.stopPropagation()">Salin</button>
+                        </div>
+                    </div>
+                </div>
 
-  <footer>© 2027 <strong>DianLab</strong> — M. Wahyu Dian Nesa · Dibangun dengan HTML, CSS &amp; Vanilla JS</footer>
-  <div class="toast" id="toast">Disalin!</div>
+                <div class="card dossier-card tilt-card contact-item" data-tilt="5" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spotlight"></div>
+                    <div class="dossier-top">
+                        <div>
+                            <span class="dossier-tag">REPO // GITHUB</span>
+                            <h3>GitHub Developer</h3>
+                            <p class="dossier-teaser">Tap untuk membuka repository</p>
+                        </div>
+                        <span class="dossier-toggle">+</span>
+                    </div>
+                    <div class="dossier-body">
+                        <ul class="dossier-list">
+                            <li><strong>Username:</strong> <code class="contact-code">@mobilewahyu85-dev</code></li>
+                            <li><strong>Highlight:</strong> Nexus OSINT + AI Edge Server &amp; DianLab</li>
+                        </ul>
+                        <div class="contact-actions">
+                            <a class="btn btn-small btn-primary ripple" href="https://github.com/mobilewahyu85-dev" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buka GitHub ↗</a>
+                            <button type="button" class="btn btn-small btn-ghost ripple" data-copy="https://github.com/mobilewahyu85-dev" onclick="event.stopPropagation()">Salin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <footer class="footer">
+            <div>© 2026 <strong>DianLab</strong> — M. Wahyu Dian Nesa</div>
+            <div class="footer-right">
+                <span class="hint-text">Tap area kosong untuk efek pulse</span>
+                <a href="#top" class="back-top">Ke Atas ↑</a>
+            </div>
+        </footer>
+    </main>
+
+    <button id="fabTop" class="fab-top ripple" aria-label="Kembali ke atas">↑</button>
+    <script src="app.js"></script>
   <script>
     document.addEventListener("pointermove", (e) => {
       document.documentElement.style.setProperty("--mx", (e.clientX / window.innerWidth) * 100 + "%");
       document.documentElement.style.setProperty("--my", (e.clientY / window.innerHeight) * 100 + "%");
     });
-    const themeBtn = document.getElementById("themeToggle");
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      themeBtn.textContent = next === "dark" ? "☀ Light" : "☾ Dark";
-    });
-    const panels = document.querySelectorAll(".proj-panel");
-    panels.forEach((p) => p.addEventListener("click", () => { panels.forEach((x) => x.classList.remove("active")); p.classList.add("active"); }));
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const certCards = document.querySelectorAll(".cert-card");
-    filterBtns.forEach((btn) => btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const f = btn.dataset.filter;
-      certCards.forEach((c) => c.style.display = f === "all" || c.dataset.cat === f ? "flex" : "none");
-    }));
-    const toast = document.getElementById("toast");
-    const showToast = (msg) => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1800); };
-    document.querySelectorAll("[data-copy]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); navigator.clipboard.writeText(el.dataset.copy).then(() => showToast("Disalin: " + el.dataset.copy)); }));
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      navigator.clipboard.writeText(`Halo Dian, saya ${document.getElementById("cname").value.trim()}.\n\n${document.getElementById("cmsg").value.trim()}`).then(() => showToast("Format pesan disalin!"));
-    });
-    const obs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) en.target.classList.add("visible"); }), { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
   </script>
 </body>
 </html>
